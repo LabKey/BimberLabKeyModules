@@ -82,6 +82,7 @@ import org.labkey.api.util.FileUtil;
 import org.labkey.api.util.GUID;
 import org.labkey.api.util.HtmlString;
 import org.labkey.api.util.HtmlStringBuilder;
+import org.labkey.api.util.LinkBuilder;
 import org.labkey.api.util.MailHelper;
 import org.labkey.api.util.PageFlowUtil;
 import org.labkey.api.util.Path;
@@ -220,8 +221,9 @@ public class mGAPController extends SpringActionController
                         }
 
                         DetailsURL url = DetailsURL.fromString("/query/executeQuery.view?schemaName=mgap&query.queryName=userRequests&query.viewName=Pending Requests", c);
-                        HtmlStringBuilder builder = HtmlStringBuilder.of("A user requested an account on mGap. ").
-                                unsafeAppend("<a href=\"" + AppProps.getInstance().getBaseServerUrl() + Objects.requireNonNull(url.getActionURL()) + "\">Click here to view/approve this request</a>.");
+                        HtmlStringBuilder builder = HtmlStringBuilder.of("A user requested an account on mGap. ")
+                                .append(LinkBuilder.simpleLink("Click here to view/approve this request", AppProps.getInstance().getBaseServerUrl() + Objects.requireNonNull(url.getActionURL())))
+                                .append(".");
 
                         boolean autoApprove = false;
                         Integer requestId = null;
@@ -239,19 +241,21 @@ public class mGAPController extends SpringActionController
                             {
                                 autoApprove = true;
                                 requestId = Integer.parseInt(row.get("rowid").toString());
-                                builder.unsafeAppend(DOM.SPAN(DOM.at(DOM.Attribute.style, "font-weight:bold;"), " This request was automatically approved.").renderToString());
+                                builder.append(HtmlString.of(DOM.SPAN(DOM.at(DOM.Attribute.style, "font-weight:bold;"), " This request was automatically approved.")));
                             }
                         }
 
-                        builder.unsafeAppend(DOM.BR().renderToString());
-                        builder.unsafeAppend(DOM.BR().renderToString());
-                        builder.unsafeAppend(DOM.TABLE(
-                                DOM.TR(DOM.TD("Name:"), DOM.TD(form.getFirstName() + " " + form.getLastName())),
-                                DOM.TR(DOM.TD("Email:"), DOM.TD(form.getEmail())),
-                                DOM.TR(DOM.TD("Category:"), DOM.TD(form.getCategory())),
-                                DOM.TR(DOM.TD("Institution:"), DOM.TD(form.getInstitution())),
-                                DOM.TR(DOM.TD("Reason:"), DOM.TD(form.getReason()))
-                        ).renderToString());
+                        builder.append(DOM.createHtmlFragment(
+                                DOM.BR(),
+                                DOM.BR(),
+                                DOM.TABLE(
+                                    DOM.TR(DOM.TD("Name:"), DOM.TD(form.getFirstName() + " " + form.getLastName())),
+                                    DOM.TR(DOM.TD("Email:"), DOM.TD(form.getEmail())),
+                                    DOM.TR(DOM.TD("Category:"), DOM.TD(form.getCategory())),
+                                    DOM.TR(DOM.TD("Institution:"), DOM.TD(form.getInstitution())),
+                                    DOM.TR(DOM.TD("Reason:"), DOM.TD(form.getReason()))
+                                )
+                        ));
 
                         mail.setEncodedHtmlContent(builder.toString());
                         mail.setFrom(mGAPManager.get().getReplyEmail(getContainer()));
