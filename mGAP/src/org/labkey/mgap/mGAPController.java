@@ -73,7 +73,6 @@ import org.labkey.api.security.permissions.ReadPermission;
 import org.labkey.api.sequenceanalysis.SequenceAnalysisService;
 import org.labkey.api.sequenceanalysis.SequenceOutputFile;
 import org.labkey.api.sequenceanalysis.pipeline.ReferenceGenome;
-import org.labkey.api.settings.AppProps;
 import org.labkey.api.studies.StudiesService;
 import org.labkey.api.util.ConfigurationException;
 import org.labkey.api.util.DOM;
@@ -222,7 +221,7 @@ public class mGAPController extends SpringActionController
 
                         DetailsURL url = DetailsURL.fromString("/query/executeQuery.view?schemaName=mgap&query.queryName=userRequests&query.viewName=Pending Requests", c);
                         HtmlStringBuilder builder = HtmlStringBuilder.of("A user requested an account on mGap. ")
-                                .append(LinkBuilder.simpleLink("Click here to view/approve this request", AppProps.getInstance().getBaseServerUrl() + Objects.requireNonNull(url.getActionURL())))
+                                .append(LinkBuilder.simpleLink("Click here to view/approve this request", Objects.requireNonNull(url.getActionURL()).getURIString()))
                                 .append(".");
 
                         boolean autoApprove = false;
