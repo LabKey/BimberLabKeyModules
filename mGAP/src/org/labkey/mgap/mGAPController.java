@@ -240,7 +240,7 @@ public class mGAPController extends SpringActionController
                             {
                                 autoApprove = true;
                                 requestId = Integer.parseInt(row.get("rowid").toString());
-                                builder.append(HtmlString.of(DOM.SPAN(DOM.at(DOM.Attribute.style, "font-weight:bold;"), " This request was automatically approved.")));
+                                builder.append(DOM.SPAN(DOM.at(DOM.Attribute.style, "font-weight:bold;"), " This request was automatically approved."));
                             }
                         }
 
