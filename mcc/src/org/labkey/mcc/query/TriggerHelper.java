@@ -19,8 +19,8 @@ import org.labkey.api.data.SimpleFilter;
 import org.labkey.api.data.Table;
 import org.labkey.api.data.TableInfo;
 import org.labkey.api.data.TableSelector;
+import org.labkey.api.ldk.notification.EmailLinks;
 import org.labkey.api.query.BatchValidationException;
-import org.labkey.api.query.DetailsURL;
 import org.labkey.api.query.DuplicateKeyException;
 import org.labkey.api.query.FieldKey;
 import org.labkey.api.query.InvalidKeyException;
@@ -31,9 +31,9 @@ import org.labkey.api.security.User;
 import org.labkey.api.security.UserManager;
 import org.labkey.api.security.ValidEmail;
 import org.labkey.api.security.permissions.DeletePermission;
-import org.labkey.api.settings.AppProps;
 import org.labkey.api.util.MailHelper;
 import org.labkey.api.util.PageFlowUtil;
+import org.labkey.api.view.ActionURL;
 import org.labkey.api.view.UnauthorizedException;
 import org.labkey.mcc.MccManager;
 import org.labkey.mcc.MccSchema;
@@ -180,8 +180,8 @@ public class TriggerHelper
             mail.setSubject("MCC Animal Request");
 
             Container rc = MccManager.get().getMCCRequestContainer(_container);
-            DetailsURL url = DetailsURL.fromString("/mcc/mccRequestAdmin.view", rc);
-            mail.setEncodedHtmlContent("An animal request was submitted on MCC.  <a href=\"" + AppProps.getInstance().getBaseServerUrl() + url.getActionURL().toString()+ "\">Click here to view/approve this request</a>");
+            ActionURL url = new ActionURL("mcc", "mccRequestAdmin", rc);
+            mail.setEncodedHtmlContent("An animal request was submitted on MCC.  " + EmailLinks.link("Click here to view/approve this request", url));
             mail.addRecipients(Message.RecipientType.TO, emails.toArray(new Address[0]));
 
             MailHelper.send(mail, _user, _container);
@@ -271,8 +271,8 @@ public class TriggerHelper
             mail.setSubject("MCC RAB Review Assignment");
 
             Container rc = MccManager.get().getMCCRequestContainer(_container);
-            DetailsURL url = DetailsURL.fromString("/mcc/rabRequestReview.view", rc);
-            mail.setEncodedHtmlContent("One or more MCC requests were assigned to you for RAB Review. <a href=\"" + AppProps.getInstance().getBaseServerUrl() + url.getActionURL().toString()+ "\">Click here to view and enter your review(s)</a>. Please reply to this email if you have any questions.");
+            ActionURL url = new ActionURL("mcc", "rabRequestReview", rc);
+            mail.setEncodedHtmlContent("One or more MCC requests were assigned to you for RAB Review. " + EmailLinks.link("Click here to view and enter your review(s)", url) + ". Please reply to this email if you have any questions.");
             mail.addRecipients(Message.RecipientType.TO, emails.toArray(new Address[0]));
 
             MailHelper.send(mail, _user, _container);

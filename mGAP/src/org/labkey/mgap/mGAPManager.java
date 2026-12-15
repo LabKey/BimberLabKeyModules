@@ -27,6 +27,7 @@ import org.labkey.api.data.SimpleFilter;
 import org.labkey.api.data.Table;
 import org.labkey.api.data.TableInfo;
 import org.labkey.api.data.TableSelector;
+import org.labkey.api.ldk.notification.EmailLinks;
 import org.labkey.api.module.Module;
 import org.labkey.api.module.ModuleLoader;
 import org.labkey.api.module.ModuleProperty;
@@ -249,7 +250,7 @@ public class mGAPManager
                 boolean isLDAP = AuthenticationManager.isLdapOrSsoEmail(new ValidEmail(u.getEmail()));
 
                 MailHelper.MultipartMessage mail = MailHelper.createMultipartMessage();
-                mail.setEncodedHtmlContent("Your account request has been approved for mGAP!  " + "<a href=\"" + AppProps.getInstance().getBaseServerUrl() + mGapContainer.getStartURL(u) + "\">Click here to access the site.</a>" + (isLDAP ? "  Use your normal OHSU email/password to login." : ""));
+                mail.setEncodedHtmlContent("Your account request has been approved for mGAP!  " + EmailLinks.link("Click here to access the site.", mGapContainer.getStartURL(u)) + (isLDAP ? "  Use your normal OHSU email/password to login." : ""));
                 mail.setFrom(getReplyEmail(c));
                 mail.setSubject("mGap Account Request");
                 mail.addRecipients(Message.RecipientType.TO, u.getEmail());

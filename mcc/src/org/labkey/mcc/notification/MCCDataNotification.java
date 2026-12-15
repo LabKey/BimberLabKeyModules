@@ -6,6 +6,7 @@ import org.labkey.api.data.SimpleFilter;
 import org.labkey.api.data.TableInfo;
 import org.labkey.api.data.TableSelector;
 import org.labkey.api.ehr.notification.AbstractEHRNotification;
+import org.labkey.api.ldk.notification.EmailLinks;
 import org.labkey.api.module.Module;
 import org.labkey.api.query.FieldKey;
 import org.labkey.api.security.User;
@@ -100,7 +101,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" animals missing MCC IDs\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "mcc", "aggregatedDemographics", null)).append("&").append(filter.toQueryString("query")).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "mcc", "aggregatedDemographics", null, filter))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
     }
@@ -115,7 +116,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" animals listing weight as zero\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "mcc", "aggregatedDemographics", null)).append("&").append(filter.toQueryString("query")).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "mcc", "aggregatedDemographics", null, filter))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
     }
@@ -132,7 +133,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" animals marked 'available for transfer' that are not alive\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "study", "demographics", null)).append("&").append(filter.toQueryString("query")).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "study", "demographics", null, filter))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
 
@@ -144,7 +145,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" U24-assigned animals that are not alive\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "study", "demographics", null)).append("&").append(filter.toQueryString("query")).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "study", "demographics", null, filter))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
     }
@@ -159,7 +160,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" dams with gender not equal to f</b><br>\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "study", "demographics", null)).append("&query.viewName=With Parent Gender&").append(filter.toQueryString("query")).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "study", "demographics", "With Parent Gender", filter))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
 
@@ -169,7 +170,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" sires with gender not equal to m</b><br>\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "study", "demographics", null)).append("&query.viewName=With Parent Gender&").append(filter.toQueryString("query")).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "study", "demographics", "With Parent Gender", filter))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
     }
@@ -182,7 +183,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" demographics records with duplicated MCC IDs\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "mcc", "duplicateDemographics", null)).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "mcc", "duplicateDemographics", null))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
 
@@ -192,7 +193,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" aggregated demographics records with duplicated MCC IDs\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "mcc", "duplicatedAggregatedDemographics", null)).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "mcc", "duplicatedAggregatedDemographics", null))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
 
@@ -202,7 +203,7 @@ public class MCCDataNotification extends AbstractEHRNotification
         if (count > 0)
         {
             msg.append("<b>WARNING: There are ").append(count).append(" aggregated demographics parent records with duplicated MCC IDs\n");
-            msg.append("<p><a href='").append(getExecuteQueryUrl(c, "mcc", "duplicatedAggregatedDemographicsParents", null)).append("'>Click here to view them</a><br>\n\n");
+            msg.append("<p>").append(EmailLinks.link("Click here to view them", getExecuteQueryUrl(c, "mcc", "duplicatedAggregatedDemographicsParents", null))).append("<br>\n\n");
             msg.append("<hr>\n\n");
         }
     }
