@@ -1,0 +1,18 @@
+<customView xmlns="http://labkey.org/data/xml/queryCustomView" hidden="false" canOverride="false">
+    <columns>
+        <column name="Id"/>
+        <column name="date"/>
+        <column name="category"/>
+        <column name="score"/>
+        <column name="result"/>
+        <column name="result_units"/>
+        <column name="qual_result"/>
+        <column name="comments"/>
+        <column name="dataSource"/>
+        <column name="timePostTbChallenge/weeksPostChallenge"/>
+    </columns>
+    <sorts>
+        <sort column="Id" descending="false"/>
+        <sort column="date" descending="true"/>
+    </sorts>
+</customView>

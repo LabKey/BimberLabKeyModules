@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<etl xmlns="http://labkey.org/etl/xml">
+    <name>Hansen/IDR/TB</name>
+    <description>TB Studies / Hansen/IDR Data</description>
+    <transforms>
+        <transform id="samples" type="TaskRefTransformStep">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
+                <settings>
+                    <setting name="subjectSourceSchema" value="study"/>
+                    <setting name="subjectSourceQuery" value="demographics"/>
+                    <setting name="subjectSourceColumn" value="Id"/>
+
+                    <setting name="dataSourceContainerPath" value="Labs/Bimber"/>
+                    <setting name="dataSourceSchema" value="bimber_data"/>
+                    <setting name="dataSourceQuery" value="idrSampleSource"/>
+                    <setting name="dataSourceSubjectColumn" value="Id"/>
+                    <setting name="dataSourceColumns" value="Id,date,sampleId,sampleType,quantity,freezer,rack,box,position"/>
+                    <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR"/>
+
+                    <setting name="targetSchema" value="study"/>
+                    <setting name="targetQuery" value="samples"/>
+                    <setting name="targetSubjectColumn" value="Id"/>
+                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR"/>
+                </settings>
+            </taskref>
+        </transform>
+        <transform id="outcome" type="TaskRefTransformStep">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
+                <settings>
+                    <setting name="subjectSourceSchema" value="study"/>
+                    <setting name="subjectSourceQuery" value="demographics"/>
+                    <setting name="subjectSourceColumn" value="Id"/>
+
+                    <setting name="dataSourceContainerPath" value="Labs/Bimber"/>
+                    <setting name="dataSourceSchema" value="bimber_data"/>
+                    <setting name="dataSourceQuery" value="idrOutcomeSource"/>
+                    <setting name="dataSourceSubjectColumn" value="Id"/>
+                    <setting name="dataSourceColumns" value="Id,date,outcome"/>
+                    <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR"/>
+
+                    <setting name="targetSchema" value="study"/>
+                    <setting name="targetQuery" value="outcomes"/>
+                    <setting name="targetSubjectColumn" value="Id"/>
+                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR"/>
+                </settings>
+            </taskref>
+        </transform>
+        <transform id="immunizations" type="TaskRefTransformStep">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
+                <settings>
+                    <setting name="subjectSourceSchema" value="study"/>
+                    <setting name="subjectSourceQuery" value="demographics"/>
+                    <setting name="subjectSourceColumn" value="Id"/>
+
+                    <setting name="dataSourceContainerPath" value="Labs/Bimber"/>
+                    <setting name="dataSourceSchema" value="bimber_data"/>
+                    <setting name="dataSourceQuery" value="vacc"/>
+                    <setting name="dataSourceSubjectColumn" value="Rh"/>
+                    <setting name="dataSourceColumns" value="Rh,vacc_date,name,route,dose,ag_source,backbone,vc_vector_id,orf"/>
+                    <setting name="dataSourceColumnMapping" value="Rh=Id,vacc_date=date,name=treatment,dose=quantity,ag_source=category,vc_vector_id=vectorId,orf=antigens"/>
+                    <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR"/>
+
+                    <setting name="targetSchema" value="study"/>
+                    <setting name="targetQuery" value="immunizations"/>
+                    <setting name="targetSubjectColumn" value="Id"/>
+                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR"/>
+                </settings>
+            </taskref>
+        </transform>
+    </transforms>
+    <schedule>
+        <cron expression="0 30 20 * * ?"/>
+    </schedule>
+</etl>

@@ -16,60 +16,25 @@
 
 package org.labkey.test.tests.sivstudies;
 
-import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
-import org.labkey.test.BaseWebDriverTest;
-import org.labkey.test.TestTimeoutException;
-import org.labkey.test.categories.InDevelopment;
+import org.labkey.test.categories.External;
+import org.labkey.test.categories.LabModule;
+import org.labkey.test.tests.basestudy.AbstractStudiesTest;
 
 import java.util.Collections;
 import java.util.List;
 
-/**
- * ~ Created from 'moduleTemplate' ~
- * This test validates basic functionality of the SivStudies module
- */
-@Category({InDevelopment.class})
-public class SivStudiesTest extends BaseWebDriverTest
+@Category({External.class, LabModule.class})
+public class SivStudiesTest extends AbstractStudiesTest
 {
-    @Override
-    protected void doCleanup(boolean afterTest) throws TestTimeoutException
-    {
-        _containerHelper.deleteProject(getProjectName(), afterTest);
-    }
-
-    @BeforeClass
-    public static void setupProject()
-    {
-        SivStudiesTest init = getCurrentTest();
-
-        init.doSetup();
-    }
-
-    private void doSetup()
-    {
-        _containerHelper.createProject(getProjectName(), null);
-    }
-
-    @Before
-    public void preTest()
-    {
-        goToProjectHome();
-    }
-
     @Test
     public void testSivStudiesModule()
     {
         _containerHelper.enableModule("SivStudies");
+        _containerHelper.setFolderType("SIV Studies Overview");
 
-    }
-
-    @Override
-    protected BrowserType bestBrowser()
-    {
-        return BrowserType.CHROME;
+        loadStudy();
     }
 
     @Override

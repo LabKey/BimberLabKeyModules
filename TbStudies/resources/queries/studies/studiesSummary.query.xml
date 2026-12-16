@@ -22,15 +22,15 @@
                     <column columnName="sexes">
                         <columnTitle>Sex(es)</columnTitle>
                     </column>
-                    <column columnName="challenges">
-                        <columnTitle>SIV Challenges</columnTitle>
-                    </column>
-                    <column columnName="artInitiationsDPI">
-                        <columnTitle>ART Initiation(s) (DPI)</columnTitle>
-                    </column>
-                    <column columnName="interventions">
-                        <columnTitle>Interventions</columnTitle>
-                    </column>
+<!--                    <column columnName="challenges">-->
+<!--                        <columnTitle>SIV Challenges</columnTitle>-->
+<!--                    </column>-->
+<!--                    <column columnName="artInitiationsDPI">-->
+<!--                        <columnTitle>ART Initiation(s) (DPI)</columnTitle>-->
+<!--                    </column>-->
+<!--                    <column columnName="interventions">-->
+<!--                        <columnTitle>Interventions</columnTitle>-->
+<!--                    </column>-->
                 </columns>
             </table>
         </tables>

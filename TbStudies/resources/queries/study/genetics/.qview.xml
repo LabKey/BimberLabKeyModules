@@ -1,0 +1,17 @@
+<customView xmlns="http://labkey.org/data/xml/queryCustomView" hidden="false" canOverride="false">
+    <columns>
+        <column name="Id"/>
+        <column name="date"/>
+        <column name="category"/>
+        <column name="assayType"/>
+        <column name="marker"/>
+        <column name="result"/>
+        <column name="score"/>
+        <column name="comments"/>
+        <column name="dataSource"/>
+    </columns>
+    <sorts>
+        <sort column="Id" descending="false"/>
+        <sort column="marker" descending="false"/>
+    </sorts>
+</customView>

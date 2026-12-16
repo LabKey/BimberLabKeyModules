@@ -442,6 +442,12 @@
             <column columnName="category">
                 <datatype>varchar</datatype>
             </column>
+            <column columnName="tissue">
+                <datatype>varchar</datatype>
+            </column>
+            <column columnName="accessions">
+                <datatype>varchar</datatype>
+            </column>
             <column columnName="description">
                 <datatype>varchar</datatype>
             </column>

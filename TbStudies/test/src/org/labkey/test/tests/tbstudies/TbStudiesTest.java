@@ -16,56 +16,26 @@
 
 package org.labkey.test.tests.tbstudies;
 
-import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
-import org.labkey.test.BaseWebDriverTest;
-import org.labkey.test.TestTimeoutException;
-import org.labkey.test.categories.InDevelopment;
+import org.labkey.test.categories.External;
+import org.labkey.test.categories.LabModule;
+import org.labkey.test.tests.basestudy.AbstractStudiesTest;
 
 import java.util.Collections;
 import java.util.List;
 
 
-@Category({InDevelopment.class})
-public class TbStudiesTest extends BaseWebDriverTest
+@Category({External.class, LabModule.class})
+public class TbStudiesTest extends AbstractStudiesTest
 {
-    @Override
-    protected void doCleanup(boolean afterTest) throws TestTimeoutException
-    {
-        _containerHelper.deleteProject(getProjectName(), afterTest);
-    }
-
-    @BeforeClass
-    public static void setupProject()
-    {
-        TbStudiesTest init = getCurrentTest();
-
-        init.doSetup();
-    }
-
-    private void doSetup()
-    {
-        _containerHelper.createProject(getProjectName(), null);
-    }
-
-    @Before
-    public void preTest()
-    {
-        goToProjectHome();
-    }
-
     @Test
     public void testTbStudiesModule()
     {
         _containerHelper.enableModule("TbStudies");
-    }
+        _containerHelper.setFolderType("TB Studies Overview");
 
-    @Override
-    protected BrowserType bestBrowser()
-    {
-        return BrowserType.CHROME;
+        loadStudy();
     }
 
     @Override
