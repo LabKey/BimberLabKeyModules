@@ -37,17 +37,18 @@ import org.labkey.api.data.SimpleFilter;
 import org.labkey.api.data.Table;
 import org.labkey.api.data.TableInfo;
 import org.labkey.api.data.TableSelector;
+import org.labkey.api.ldk.notification.EmailLinks;
 import org.labkey.api.module.AllowedDuringUpgrade;
 import org.labkey.api.module.Module;
 import org.labkey.api.module.ModuleLoader;
 import org.labkey.api.module.ModuleProperty;
 import org.labkey.api.pipeline.PipelineUrls;
 import org.labkey.api.query.BatchValidationException;
-import org.labkey.api.query.DetailsURL;
 import org.labkey.api.query.FieldKey;
 import org.labkey.api.query.InvalidKeyException;
 import org.labkey.api.query.QueryService;
 import org.labkey.api.query.QueryUpdateServiceException;
+import org.labkey.api.query.QueryUrls;
 import org.labkey.api.security.AuthenticationManager;
 import org.labkey.api.security.Group;
 import org.labkey.api.security.GroupManager;
@@ -78,6 +79,7 @@ import org.labkey.api.util.MailHelper;
 import org.labkey.api.util.PageFlowUtil;
 import org.labkey.api.util.Path;
 import org.labkey.api.util.URLHelper;
+import org.labkey.api.view.ActionURL;
 import org.labkey.api.view.HtmlView;
 import org.labkey.mcc.etl.ZimsImportTask;
 import org.labkey.mcc.security.MccDataAdminPermission;
@@ -199,8 +201,8 @@ public class MccController extends SpringActionController
                             _log.warn("MCC container was not set, using: " + c.getPath());
                         }
 
-                        DetailsURL url = DetailsURL.fromString("/query/executeQuery.view?schemaName=mcc&query.queryName=userRequests&query.viewName=Pending Requests", c);
-                        mail.setEncodedHtmlContent("A user requested an account on MCC.  <a href=\"" + AppProps.getInstance().getBaseServerUrl() + url.getActionURL().toString()+ "\">Click here to view/approve this request</a>");
+                        ActionURL url = PageFlowUtil.urlProvider(QueryUrls.class).urlExecuteQuery(c, "mcc", "userRequests").addParameter("query.viewName", "Pending Requests");
+                        mail.setEncodedHtmlContent("A user requested an account on MCC.  " + EmailLinks.link("Click here to view/approve this request", url));
                         mail.setFrom(getReplyEmail(getContainer()));
                         mail.setSubject("MCC Account Request");
                         mail.addRecipients(Message.RecipientType.TO, emails.toArray(new Address[0]));
@@ -420,7 +422,7 @@ public class MccController extends SpringActionController
                 boolean isLDAP = AuthenticationManager.isLdapOrSsoEmail(new ValidEmail(u.getEmail()));
 
                 MailHelper.MultipartMessage mail = MailHelper.createMultipartMessage();
-                mail.setEncodedHtmlContent("Your account request has been approved for MCC!  " + "<a href=\"" + AppProps.getInstance().getBaseServerUrl() + mccContainer.getStartURL(getUser()) + "\">Click here to access the site.</a>" + (isLDAP ? "  Use your normal OHSU email/password to login." : ""));
+                mail.setEncodedHtmlContent("Your account request has been approved for MCC!  " + EmailLinks.link("Click here to access the site.", mccContainer.getStartURL(getUser())) + (isLDAP ? "  Use your normal OHSU email/password to login." : ""));
                 mail.setFrom(getReplyEmail(getContainer()));
                 mail.setSubject("MCC Account Request");
                 mail.addRecipients(Message.RecipientType.TO, u.getEmail());
@@ -830,8 +832,8 @@ public class MccController extends SpringActionController
                 mail.setSubject("MCC Animal Request Reviews");
 
                 Container rc = MccManager.get().getMCCRequestContainer(getContainer());
-                DetailsURL url = DetailsURL.fromString("/mcc/rabRequestReview.view", rc);
-                mail.setEncodedHtmlContent("You have been assigned one or more MCC Animal Requests to review. <a href=\"" + AppProps.getInstance().getBaseServerUrl() + url.getActionURL() + "\">Please click here to view and complete these assignments</a>");
+                ActionURL url = new ActionURL("mcc", "rabRequestReview", rc);
+                mail.setEncodedHtmlContent("You have been assigned one or more MCC Animal Requests to review. " + EmailLinks.link("Please click here to view and complete these assignments", url));
                 mail.addRecipients(Message.RecipientType.BCC, emails.toArray(new Address[0]));
                 mail.addRecipients(Message.RecipientType.TO, "mcc-do-not-reply@ohsu.edu");
 

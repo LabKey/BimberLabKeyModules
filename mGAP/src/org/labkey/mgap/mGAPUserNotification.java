@@ -5,11 +5,13 @@ import org.labkey.api.data.Container;
 import org.labkey.api.data.SimpleFilter;
 import org.labkey.api.data.TableSelector;
 import org.labkey.api.ldk.notification.AbstractNotification;
+import org.labkey.api.ldk.notification.EmailLinks;
 import org.labkey.api.module.Module;
 import org.labkey.api.query.FieldKey;
 import org.labkey.api.query.QueryService;
 import org.labkey.api.query.UserSchema;
 import org.labkey.api.security.User;
+import org.labkey.api.view.ActionURL;
 
 public class mGAPUserNotification extends AbstractNotification
 {
@@ -59,9 +61,9 @@ public class mGAPUserNotification extends AbstractNotification
             return null;
         }
 
-        String url = getExecuteQueryUrl(target, mGAPSchema.NAME, mGAPSchema.TABLE_USER_REQUESTS, "Pending Requests");
+        ActionURL url = getExecuteQueryUrl(target, mGAPSchema.NAME, mGAPSchema.TABLE_USER_REQUESTS, "Pending Requests");
 
-        return "There are " + count + " pending mGAP user requests.  <a href='" + url + "'>Click here to view them.</a>";
+        return "There are " + count + " pending mGAP user requests.  " + EmailLinks.link("Click here to view them.", url);
     }
 
     @Override
