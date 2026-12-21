@@ -4,7 +4,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.labkey.api.data.Container;
 import org.labkey.api.ldk.ExtendedSimpleModule;
-import org.labkey.api.util.HtmlString;
 import org.labkey.api.view.BaseWebPartFactory;
 import org.labkey.api.view.HtmlView;
 import org.labkey.api.view.JspView;
@@ -53,7 +52,7 @@ public class HivrcModule extends ExtendedSimpleModule
                     {
                         if (!portalCtx.getContainer().isWorkbook())
                         {
-                            return new HtmlView(HtmlString.of("This container is not a workbook"));
+                            return HtmlView.of("This container is not a workbook");
                         }
 
                         AnalysisModel model = HivrcManager.get().getAnalysisModel(portalCtx.getContainer(), true);

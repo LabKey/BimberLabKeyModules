@@ -175,7 +175,7 @@ public class PrimeseqController extends SpringActionController
         {
             setTitle("Enable Module Across Site");
 
-            return new HtmlView(HtmlString.of("This will enable the PRIMe-seq module in any folder that has already enabled SequenceAnalysis.  Do you want to continue?"));
+            return HtmlView.of("This will enable the PRIMe-seq module in any folder that has already enabled SequenceAnalysis.  Do you want to continue?");
         }
 
         @Override
@@ -230,7 +230,7 @@ public class PrimeseqController extends SpringActionController
     public static class UpdateFilePathsAction extends ConfirmAction<UpdateFilePathsForm>
     {
         @Override
-        public ModelAndView getConfirmView(UpdateFilePathsForm form, BindException errors) throws Exception
+        public ModelAndView getConfirmView(UpdateFilePathsForm form, BindException errors)
         {
             StringBuilder html = new StringBuilder();
             if (form.getReplacementPrefix() == null)
@@ -265,14 +265,14 @@ public class PrimeseqController extends SpringActionController
                     "<tr><td><label for='sourcePrefix'>File Prefix to Replace:</label></td>" +
                     "<td>" + HtmlString.of(form.getSourcePrefix()) + "</td>" +
                     "</tr>" +
-                    "<td><label for='replacementPrefix'>Replacement:</label></td>" +
+                    "<tr><td><label for='replacementPrefix'>Replacement:</label></td>" +
                     "<td>" + HtmlString.of(form.getReplacementPrefix()) + "</td>" +
                     "</tr></table>" +
-                    "<input type='hidden' name='updateDatabase' value='1'" +
+                    "<input type='hidden' name='updateDatabase' value='1'>" +
                     "The following SQL will be executed. Please check carefully before hitting confirm:" +
                     "<br>" +
                     "<pre>" +
-                    getSql(form) +
+                    HtmlString.of(getSql(form).toString()) +
                     "</pre>" +
                     "<br>" +
                     "Note: if the URL of the folder changed you may also want to execute something like the following (manually):<br>" +
@@ -644,11 +644,11 @@ public class PrimeseqController extends SpringActionController
     public static class PerformMhcCleanupAction extends ConfirmAction<PerformMhcCleanupForm>
     {
         @Override
-        public ModelAndView getConfirmView(PerformMhcCleanupForm o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(PerformMhcCleanupForm o, BindException errors)
         {
             setTitle("Run MHC Maintenance");
 
-            return new HtmlView(HtmlString.unsafe(HtmlString.of("This will run a pipeline job to delete low-frequency MHC results to save space.  Do you want to continue?") +
+            return new HtmlView(HtmlString.unsafe(HtmlString.of("This will run a pipeline job to delete low-frequency MHC results to save space. Do you want to continue?") +
                     "<br>Check box to delete records: <input type=\"checkbox\" name=\"performDeletes\" />" +
                     "<br>Delete multi-lineage records: <input type=\"checkbox\" name=\"deleteMultiLineage\" />" +
                     "<br>Min Analysis ID: <input type=\"input\" name=\"minAnalysisId\" value=\"1\" />"

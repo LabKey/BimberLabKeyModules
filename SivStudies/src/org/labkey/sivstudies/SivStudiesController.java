@@ -27,7 +27,6 @@ import org.labkey.api.resource.Resource;
 import org.labkey.api.security.RequiresPermission;
 import org.labkey.api.security.permissions.AdminPermission;
 import org.labkey.api.studies.StudiesService;
-import org.labkey.api.util.HtmlString;
 import org.labkey.api.util.PageFlowUtil;
 import org.labkey.api.util.Path;
 import org.labkey.api.util.URLHelper;
@@ -53,11 +52,11 @@ public class SivStudiesController extends SpringActionController
     public static class ImportStudyAction extends ConfirmAction<Object>
     {
         @Override
-        public ModelAndView getConfirmView(Object o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(Object o, BindException errors)
         {
             setTitle("Import Study");
 
-            return new HtmlView(HtmlString.unsafe("This will import the default study in this folder, and truncate/load ancillary data. Do you want to continue?"));
+            return HtmlView.of("This will import the default study in this folder, and truncate/load ancillary data. Do you want to continue?");
         }
 
         @Override

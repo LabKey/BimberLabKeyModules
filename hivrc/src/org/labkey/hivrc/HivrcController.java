@@ -2,19 +2,14 @@ package org.labkey.hivrc;
 
 import org.jetbrains.annotations.NotNull;
 import org.labkey.api.action.ConfirmAction;
-import org.labkey.api.action.SimpleViewAction;
 import org.labkey.api.action.SpringActionController;
 import org.labkey.api.module.Module;
 import org.labkey.api.module.ModuleLoader;
 import org.labkey.api.module.ModuleProperty;
 import org.labkey.api.security.RequiresPermission;
 import org.labkey.api.security.permissions.AdminPermission;
-import org.labkey.api.security.permissions.ReadPermission;
-import org.labkey.api.util.HtmlString;
 import org.labkey.api.util.URLHelper;
 import org.labkey.api.view.HtmlView;
-import org.labkey.api.view.JspView;
-import org.labkey.api.view.NavTree;
 import org.springframework.validation.BindException;
 import org.springframework.validation.Errors;
 import org.springframework.web.servlet.ModelAndView;
@@ -34,15 +29,15 @@ public class HivrcController extends SpringActionController
     public static class SetupDefaultsAction extends ConfirmAction<Object>
     {
         @Override
-        public ModelAndView getConfirmView(Object o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(Object o, BindException errors)
         {
             setTitle("Set up HIVRC");
 
-            return new HtmlView(HtmlString.unsafe("This will ensure various settings required by HIVRC are configured in this folder. Do you want to continue?"));
+            return HtmlView.of("This will ensure various settings required by HIVRC are configured in this folder. Do you want to continue?");
         }
 
         @Override
-        public boolean handlePost(Object o, BindException errors) throws Exception
+        public boolean handlePost(Object o, BindException errors)
         {
             Module m = ModuleLoader.getInstance().getModule("laboratory");
             ModuleProperty mp = m.getModuleProperties().get("DefaultWorkbookFolderType");

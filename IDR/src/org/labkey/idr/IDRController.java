@@ -11,7 +11,6 @@ import org.labkey.api.pipeline.PipelineUrls;
 import org.labkey.api.security.RequiresPermission;
 import org.labkey.api.security.permissions.AdminPermission;
 import org.labkey.api.studies.StudiesService;
-import org.labkey.api.util.HtmlString;
 import org.labkey.api.util.PageFlowUtil;
 import org.labkey.api.util.Path;
 import org.labkey.api.util.URLHelper;
@@ -38,7 +37,7 @@ public class IDRController extends SpringActionController
         {
             setTitle("Import mGAP Study");
 
-            return new HtmlView(HtmlString.unsafe("This will import the default IDR study in this folder and set the EHRStudyContainer property to point to this container. Do you want to continue?"));
+            return HtmlView.of("This will import the default IDR study in this folder and set the EHRStudyContainer property to point to this container. Do you want to continue?");
         }
 
         @Override

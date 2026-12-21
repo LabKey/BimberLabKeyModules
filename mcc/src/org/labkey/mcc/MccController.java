@@ -73,7 +73,6 @@ import org.labkey.api.study.StudyService;
 import org.labkey.api.util.ConfigurationException;
 import org.labkey.api.util.ExceptionUtil;
 import org.labkey.api.util.GUID;
-import org.labkey.api.util.HtmlString;
 import org.labkey.api.util.IntegerUtils;
 import org.labkey.api.util.MailHelper;
 import org.labkey.api.util.PageFlowUtil;
@@ -571,15 +570,15 @@ public class MccController extends SpringActionController
     public static class ConfigureMccAction extends ConfirmAction<Object>
     {
         @Override
-        public ModelAndView getConfirmView(Object o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(Object o, BindException errors)
         {
             setTitle("Configure MCC");
 
-            return new HtmlView(HtmlString.unsafe("This will ensure various settings required by MCC are configured on this server. Do you want to continue?"));
+            return HtmlView.of("This will ensure various settings required by MCC are configured on this server. Do you want to continue?");
         }
 
         @Override
-        public boolean handlePost(Object o, BindException errors) throws Exception
+        public boolean handlePost(Object o, BindException errors)
         {
             for (String gn : Arrays.asList(MccManager.REQUEST_GROUP_NAME, MccManager.ANIMAL_GROUP_NAME, MccManager.REQUEST_REVIEW_GROUP_NAME, MccManager.FINAL_REVIEW_GROUP_NAME, MccManager.ADMIN_GROUP_NAME))
             {
@@ -670,15 +669,15 @@ public class MccController extends SpringActionController
     public class ResetZimsRuntimeAction extends ConfirmAction<Object>
     {
         @Override
-        public ModelAndView getConfirmView(Object o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(Object o, BindException errors)
         {
             setTitle("Reset ZIMs Last Run Time");
 
-            return new HtmlView(HtmlString.unsafe("This will reset the last run time for ZIMs import, causing any existing XML files to be re-imported. Do you want to continue?"));
+            return HtmlView.of("This will reset the last run time for ZIMs import, causing any existing XML files to be re-imported. Do you want to continue?");
         }
 
         @Override
-        public boolean handlePost(Object o, BindException errors) throws Exception
+        public boolean handlePost(Object o, BindException errors)
         {
             ZimsImportTask.saveLastRun(getContainer(), null);
 
@@ -703,11 +702,11 @@ public class MccController extends SpringActionController
     public class ImportStudyAction extends ConfirmAction<Object>
     {
         @Override
-        public ModelAndView getConfirmView(Object o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(Object o, BindException errors)
         {
             setTitle("Import MCC Study");
 
-            return new HtmlView(HtmlString.unsafe("This will import the default MCC study in this folder and set the EHRStudyContainer property to point to this container. Do you want to continue?"));
+            return HtmlView.of("This will import the default MCC study in this folder and set the EHRStudyContainer property to point to this container. Do you want to continue?");
         }
 
         @Override
@@ -743,11 +742,11 @@ public class MccController extends SpringActionController
     public class ImportStudiesAction extends ConfirmAction<Object>
     {
         @Override
-        public ModelAndView getConfirmView(Object o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(Object o, BindException errors)
         {
             setTitle("Import MCC Studies");
 
-            return new HtmlView(HtmlString.unsafe("This will import the default MCC study in all MCC folders. This requires the MCC module properties to be set. Do you want to continue?"));
+            return HtmlView.of("This will import the default MCC study in all MCC folders. This requires the MCC module properties to be set. Do you want to continue?");
         }
 
         @Override
