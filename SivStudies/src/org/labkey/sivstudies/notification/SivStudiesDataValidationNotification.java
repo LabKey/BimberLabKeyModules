@@ -13,7 +13,7 @@ import org.labkey.api.study.Study;
 import org.labkey.api.study.StudyService;
 import org.labkey.api.util.logging.LogHelper;
 import org.labkey.sivstudies.SivStudiesModule;
-import org.labkey.sivstudies.query.DefaultDatasetTrigger;
+import org.labkey.api.basestudy.query.DefaultDatasetTrigger;
 
 import java.util.Date;
 

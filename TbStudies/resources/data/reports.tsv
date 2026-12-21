@@ -1,0 +1,19 @@
+reporttype	category	schemaname	queryname	viewname	reporttitle	subjectfieldname
+query	General	study	additionalDatatypes		Additional Data	
+query	Clinical	study	weight		Weights	
+query	Clinical	study	treatments		Treatments/Medications	
+query	Clinical	study	chemistryPivot		Blood Chemistry	
+query	Clinical	study	hematologyPivot		CBC/Hematology	
+query	Study Design	study	assignment		Project/Study Assignment	
+query	Research	study	flow		Flow Cytometry	
+query	Research	study	outcomes		Study Outcomes/Phenotypes	
+query	Research	study	scores		Scores/Metrics
+query	Research	study	genetics		Genetic Data / MHC
+query	Clinical	study	procedures		Procedures	
+query	General	study	samples		Samples
+query	Research	study	immunizations		Immunizations	
+query	General	study	demographics		Demographics
+query	General	study	demographics	MHC Type	MHC Typing
+query	General	study	demographics	Expanded	Expanded Information
+query	Study Design	studies	timepointToDate		Timepoints	subjectId
+query	Study Design	studies	subjectAnchorDates		Anchor Dates	subjectId
