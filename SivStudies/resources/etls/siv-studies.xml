@@ -4,7 +4,7 @@
     <description>SIV Studies / PRIMe Data</description>
     <transforms>
         <transform id="demographics" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="mode" value="UPDATE_ONLY"/>
 
@@ -26,7 +26,7 @@
             </taskref>
         </transform>
         <transform id="weight" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -47,7 +47,7 @@
         </transform>
 
         <transform id="mhc" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -69,7 +69,7 @@
         </transform>
 
         <transform id="cbc" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -93,7 +93,7 @@
         </transform>
 
         <transform id="chem" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -117,7 +117,7 @@
         </transform>
 
         <transform id="procedures" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -129,7 +129,7 @@
                     <setting name="dataSourceSubjectColumn" value="Id"/>
                     <setting name="dataSourceColumns" value="Id,date,type,procedureid/name,objectid"/>
                     <setting name="dataSourceColumnMapping" value="procedureid/name=procedure,type=category"/>
-                    <setting name="dataSourceAdditionalFilters" value="qcstate/publicdata~eq=true;procedureid/name~isnonblank="/>
+                    <setting name="dataSourceAdditionalFilters" value="qcstate/publicdata~eq=true&amp;procedureid/name~isnonblank="/>
                     <setting name="dataSourceColumnDefaults" value="dataSource=PRIMe"/>
 
                     <setting name="targetSchema" value="study"/>
@@ -141,7 +141,7 @@
         </transform>
 
         <transform id="scrnaseq" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -163,7 +163,7 @@
         </transform>
 
         <transform id="genomics" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>

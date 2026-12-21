@@ -15,9 +15,9 @@
         <column name="sortOrder"/>
         <column name="cohortsSummary/numAnimals"/>
         <column name="cohortsSummary/sexes"/>
-        <column name="cohortsSummary/challenges"/>
-        <column name="cohortsSummary/artInitiationsDPI"/>
-        <column name="cohortsSummary/interventions"/>
+<!--        <column name="cohortsSummary/challenges"/>-->
+<!--        <column name="cohortsSummary/artInitiationsDPI"/>-->
+<!--        <column name="cohortsSummary/interventions"/>-->
     </columns>
     <sorts>
         <sort column="studyId/studyName" descending="false"/>

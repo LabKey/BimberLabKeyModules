@@ -8,9 +8,9 @@
         <column name="cohorts"/>
         <column name="studySummary/numAnimals"/>
         <column name="studySummary/sexes"/>
-        <column name="studySummary/challenges"/>
-        <column name="studySummary/artInitiationsDPI"/>
-        <column name="studySummary/interventions"/>
+<!--        <column name="studySummary/challenges"/>-->
+<!--        <column name="studySummary/artInitiationsDPI"/>-->
+<!--        <column name="studySummary/interventions"/>-->
     </columns>
     <sorts>
         <sort column="studyName" descending="false"/>

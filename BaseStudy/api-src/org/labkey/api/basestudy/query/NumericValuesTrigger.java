@@ -1,4 +1,4 @@
-package org.labkey.sivstudies.query;
+package org.labkey.api.basestudy.query;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
