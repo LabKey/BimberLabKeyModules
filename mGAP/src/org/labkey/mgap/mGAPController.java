@@ -79,7 +79,6 @@ import org.labkey.api.util.DOM;
 import org.labkey.api.util.ExceptionUtil;
 import org.labkey.api.util.FileUtil;
 import org.labkey.api.util.GUID;
-import org.labkey.api.util.HtmlString;
 import org.labkey.api.util.HtmlStringBuilder;
 import org.labkey.api.util.LinkBuilder;
 import org.labkey.api.util.MailHelper;
@@ -1220,11 +1219,11 @@ public class mGAPController extends SpringActionController
     public static class ImportStudyAction extends ConfirmAction<Object>
     {
         @Override
-        public ModelAndView getConfirmView(Object o, BindException errors) throws Exception
+        public ModelAndView getConfirmView(Object o, BindException errors)
         {
             setTitle("Import mGAP Study");
 
-            return new HtmlView(HtmlString.unsafe("This will import the default mGAP study in this folder and set the EHRStudyContainer property to point to this container. Do you want to continue?"));
+            return HtmlView.of("This will import the default mGAP study in this folder and set the EHRStudyContainer property to point to this container. Do you want to continue?");
         }
 
         @Override
