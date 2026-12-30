@@ -1,0 +1,18 @@
+<customView xmlns="http://labkey.org/data/xml/queryCustomView" hidden="false" canOverride="false">
+    <columns>
+        <column name="Id"/>
+        <column name="date"/>
+        <column name="enddate"/>
+        <column name="category"/>
+        <column name="treatment"/>
+        <column name="route"/>
+        <column name="amount"/>
+        <column name="amount_units"/>
+        <column name="comments"/>
+        <column name="dataSource"/>
+    </columns>
+    <sorts>
+        <sort column="Id" descending="false"/>
+        <sort column="date" descending="true"/>
+    </sorts>
+</customView>

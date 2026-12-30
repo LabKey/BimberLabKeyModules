@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <etl xmlns="http://labkey.org/etl/xml">
-    <name>Hansen/IDR</name>
+    <name>Hansen/IDR/SIV</name>
     <description>SIV Studies / Hansen/IDR Data</description>
     <transforms>
         <transform id="assignment" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -27,7 +27,7 @@
             </taskref>
         </transform>
         <transform id="samples" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -48,7 +48,7 @@
             </taskref>
         </transform>
         <transform id="pvl" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -69,7 +69,7 @@
             </taskref>
         </transform>
         <transform id="outcome" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -90,7 +90,7 @@
             </taskref>
         </transform>
         <transform id="immunizations" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -112,7 +112,7 @@
             </taskref>
         </transform>
         <transform id="challenge" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -125,17 +125,17 @@
                     <setting name="dataSourceColumns" value="Rh,PID0"/>
                     <setting name="dataSourceColumnMapping" value="Rh=Id,PID0=date"/>
                     <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR;category=SIV Infection;treatment=SIV - Unknown"/>
-                    <setting name="dataSourceAdditionalFilters" value="PID0~isnonblank=;Cohort~neqornull=PC549;Cohort~neqornull=PC585;Cohort~neqornull=W1170;Cohort~neqornull=W1173;Cohort~neqornull=PC529"/>
+                    <setting name="dataSourceAdditionalFilters" value="PID0~isnonblank=&amp;Cohort~neqornull=PC549&amp;Cohort~neqornull=PC585&amp;Cohort~neqornull=W1170&amp;Cohort~neqornull=W1173&amp;Cohort~neqornull=PC529"/>
 
                     <setting name="targetSchema" value="study"/>
                     <setting name="targetQuery" value="treatments"/>
                     <setting name="targetSubjectColumn" value="Id"/>
-                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR;category~eq=SIV Infection"/>
+                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR&amp;category~eq=SIV Infection"/>
                 </settings>
             </taskref>
         </transform>
         <transform id="anchorDates" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.sivstudies.etl.SubjectScopedSelect">
+            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
                     <setting name="subjectSourceSchema" value="study"/>
                     <setting name="subjectSourceQuery" value="demographics"/>
@@ -151,7 +151,7 @@
                     <setting name="targetSchema" value="studies"/>
                     <setting name="targetQuery" value="subjectAnchorDates"/>
                     <setting name="targetSubjectColumn" value="subjectId"/>
-                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR;eventLabel~in=SIV Infection;Vaccination Start"/>
+                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR&amp;eventLabel~in=SIV Infection;Vaccination Start"/>
                 </settings>
             </taskref>
         </transform>
